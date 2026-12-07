@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "kind": "red",
+  "task": "0216",
+  "createdAt": "2026-11-11T21:38:10.355Z",
+  "base": "HEAD",
+  "baseSha": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+  "headSha": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+  "contractCommit": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+  "criteriaSha256": "acdb6d155e2c1e83e24b11289c3961afb52f291b25672cefc3195bff80776941",
+  "criteriaJsonSha256": "2fd36f92768738446525cddb4f0685e018183ebebeb0fa891a851d54aa99977e",
+  "dirtyPaths": [
+    "docs/tasks/0216/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0216/check.mjs c1",
+      "exitCode": 1,
+      "durationMs": 1283,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "f0cba1e9f88db1646ffdfd4c762c4f896d8a2d493434d851f279c589f6f1c5e5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c1: task-accept не вызывает регресс\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0216/check.mjs c2",
+      "exitCode": 1,
+      "durationMs": 1303,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "28486b4cf3104ca0b0a77ab5101a3010a67d587bb4f717f898017373e7574af0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c2: нет блокирующей ветки регресса\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0216/check.mjs c3",
+      "exitCode": 1,
+      "durationMs": 1342,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "74e25e6187fe66ccb2c4cae37eab75f40c6fd4bb6f3ea8a410902ef54f69f9ae",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c3: tools/test.mjs не зовёт регресс\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node docs/tasks/0216/check.mjs c4",
+      "exitCode": 1,
+      "durationMs": 1301,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "7ddb5552c341738e5d5492e7f4987c2d8dc5111918d80a0fe3239c57e0ef2555",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c4: нет test/regress-gate.test.mjs\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node docs/tasks/0216/check.mjs c5",
+      "exitCode": 1,
+      "durationMs": 507,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "b01bbd1b5065c71a009330b9565fe63921f07eaf3f0818301cc3d02f64ac04a4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c5: изменённый task-regress.mjs не покрыт тестом\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 5,
+  "failed": 5,
+  "failedIds": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "mustPass": [],
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C4",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C5",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}
