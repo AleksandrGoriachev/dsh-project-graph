@@ -1,0 +1,206 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0216",
+  "title": "T1 v3: регрессионный гейт в приёмке (перевыпуск 0207)",
+  "risk": "medium",
+  "taskFileSha256": "575dcd660a58848b74e7f9bb588819e967d999808ddbbe8ca9b5ee2b3dbbab38",
+  "criteriaSha256": "acdb6d155e2c1e83e24b11289c3961afb52f291b25672cefc3195bff80776941",
+  "criteriaJsonSha256": "2fd36f92768738446525cddb4f0685e018183ebebeb0fa891a851d54aa99977e",
+  "contractCommit": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+  "baseCommit": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+  "candidateCommit": "9cae06e2cc48e41849786a7667d463724258dccb",
+  "tree": "11cb6e14086b037c36a8a0b0e07141ba724180f8",
+  "worktreeDigest": "16c7882839819978bd88c71f792fa141dda608d738e66e7e0d01a09a27fa3b1e",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-7204b195-9fd6-4c31-9de3-4912364e9532",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "e8f87c04-aeac-47ec-bc8c-c1658c120e7c",
+    "model": "glm-5.3-flash",
+    "modelSource": "launch-record",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge-4",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "aab2412304b178101c3a37f809afd3ba",
+    "runKind": "accept",
+    "startedAt": "2026-11-11T21:42:31.518Z",
+    "finishedAt": "2026-11-11T21:44:13.636Z",
+    "durationMs": 102118,
+    "host": "PC3348",
+    "node": "v25.4.0",
+    "verifySha256": "d25c7921402f5e98be4f8072e5b34dd234527d6abffda96ea6db74c58dc8b556",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "baseSha": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+    "contractCommit": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+    "criteriaJsonSha256": "2fd36f92768738446525cddb4f0685e018183ebebeb0fa891a851d54aa99977e",
+    "failed": 5,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "mustPass": [],
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C4",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C5",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0216/check.mjs c1",
+      "exitCode": 0,
+      "durationMs": 1074,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0216/check.mjs c2",
+      "exitCode": 0,
+      "durationMs": 1364,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0216/check.mjs c3",
+      "exitCode": 0,
+      "durationMs": 1344,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node docs/tasks/0216/check.mjs c4",
+      "exitCode": 0,
+      "durationMs": 89652,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node docs/tasks/0216/check.mjs c5",
+      "exitCode": 0,
+      "durationMs": 912,
+      "passed": true
+    }
+  ],
+  "regress": {
+    "ranAt": "2026-11-11T21:44:16.242Z",
+    "head": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+    "mode": "changed",
+    "changed": 10,
+    "tasks": 14,
+    "executed": 47,
+    "failed": 0,
+    "allowed": 6,
+    "allowlist": {
+      "file": "docs/tasks/0207/regress.allowlist.json",
+      "entries": 28,
+      "allowed": 6
+    }
+  },
+  "acceptedAt": "2026-11-11T21:46:15.685Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "decisions": {
+    "count": 0,
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "assumed": [],
+    "confirmed": 0
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge-4",
+  "publicKeyFingerprint": "dcf09595102ffd58",
+  "signature": "DN6+xf8htNMUmFL9LpGBAeFmgK1El4HolpZIy0U8uVOm6GXeQqYEfBmR7PY3hwsq0eEJg+p8nVBRV446u74nBA=="
+}
