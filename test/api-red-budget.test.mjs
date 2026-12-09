@@ -1,0 +1,106 @@
+/**
+ * 0586: бюджет провалов API — поведение охраняется не только зелёными наборами.
+ *
+ * Пока lib/api.js распиливается, у набора test/api.test.mjs есть ровно шесть
+ * известных предсуществующих провалов из 246 проверок. Этот страж запускает
+ * набор дочерним процессом и требует тот же итог: 240/246 и ТОЧНО известный
+ * набор шести `FAIL <имя>`. Новый провал — падение (поведение сломано), а
+ * «незаметно исчезнувший» — тоже падение: бюджет нельзя выполнить меньше.
+ *
+ * Набор печатает итог в stdout, а строки FAIL — в stderr (console.error),
+ * поэтому оба потока разбираются вместе: контракт бюджета — итог и набор, а не
+ * конкретный поток вывода.
+ *
+ * Запуск: node test/api-red-budget.test.mjs (exit 0 — бюджет в норме, 1 — нет).
+ */
+import { execFile } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TIMEOUT_MS = 300_000;
+const EXPECTED_PASSED = 240;
+const EXPECTED_TOTAL = 246;
+
+/* Известные провалы до распила: набор фиксирован, порядок не важен. */
+const EXPECTED_FAILURES = [
+  'box.path с «..» или абсолютный — 400 с рецептом',
+  '0082: exchangeUnread считает письма этому воркспейсу, GET /api/exchange отдаёт unread',
+  '0113: exchangeUnread считает требующие хода, а не всю корреспонденцию',
+  '0113: ошибка ящика — unread 0 у папки, общий счёт не падает',
+  '0192: ревьюер без непустого consumes не сохраняется, пока якоря существуют',
+  '0192 R5: подпись валидна, затем «изменено после подписи», битый hash — invalid',
+];
+
+/** Запустить набор API-проверок и вернуть оба потока вывода (не бросая). */
+function runApiSuite() {
+  return new Promise((resolve) => {
+    execFile(
+      process.execPath,
+      ['test/api.test.mjs'],
+      { cwd: ROOT, timeout: TIMEOUT_MS, maxBuffer: 64 * 1024 * 1024 },
+      (error, stdout, stderr) => {
+        resolve({
+          error,
+          stdout: String(stdout === undefined || stdout === null ? '' : stdout),
+          stderr: String(stderr === undefined || stderr === null ? '' : stderr),
+        });
+      },
+    );
+  });
+}
+
+/** Различия двух наборов имён: чего ждали и не увидели / что увидели лишнего. */
+function setDifference(expected, actual) {
+  const have = new Set(actual);
+  const want = new Set(expected);
+  return {
+    missing: expected.filter((name) => !have.has(name)),
+    extra: actual.filter((name) => !want.has(name)),
+  };
+}
+
+/** Прогон: сравнить итог и набор провалов с бюджетом, вернуть отчёт. */
+async function checkBudget() {
+  const run = await runApiSuite();
+  const combined = run.stdout + '\n' + run.stderr;
+  const problems = [];
+
+  const summary = /^API TEST (FAILED|OK): (\d+)\/(\d+)\s*$/mu.exec(combined);
+  if (!summary) {
+    problems.push('нет строки «API TEST FAILED: N/M» в выводе набора');
+    return { ok: false, problems, run, names: [] };
+  }
+  const passed = Number(summary[2]);
+  const total = Number(summary[3]);
+  if (summary[1] !== 'FAILED') problems.push('набор API не завершился со статусом FAILED');
+  if (total !== EXPECTED_TOTAL) problems.push('всего проверок ' + total + ', бюджет ждёт ' + EXPECTED_TOTAL);
+  if (passed !== EXPECTED_PASSED) problems.push('пройдено ' + passed + ', бюджет ждёт ' + EXPECTED_PASSED);
+
+  const names = [];
+  for (const line of combined.split('\n')) {
+    const match = /^FAIL (.+?)\s*$/u.exec(line.replace(/\r$/u, ''));
+    if (match) names.push(match[1]);
+  }
+  if (new Set(names).size !== names.length) problems.push('один провал назван несколько раз');
+  if (names.length !== EXPECTED_FAILURES.length) {
+    problems.push('провалов ' + names.length + ', бюджет ждёт ' + EXPECTED_FAILURES.length);
+  }
+  const difference = setDifference(EXPECTED_FAILURES, names);
+  for (const name of difference.missing) problems.push('не хватает провала: ' + name);
+  for (const name of difference.extra) problems.push('лишний провал: ' + name);
+  return { ok: problems.length === 0, problems, run, names, passed, total };
+}
+
+const result = await checkBudget();
+if (result.ok) {
+  console.log('API RED BUDGET OK: ' + result.passed + '/' + result.total
+    + ', провалов ' + result.names.length);
+  process.exit(0);
+}
+console.error('API RED BUDGET FAILED');
+for (const problem of result.problems) console.error('  ' + problem);
+const tail = String(result.run && result.run.stderr ? result.run.stderr : '').trim().split('\n').slice(-3);
+if (tail.length > 0 && tail[0] !== '') console.error('  хвост набора: ' + tail.join(' | '));
+if (result.run && result.run.error) console.error('  процесс: ' + (result.run.error.message || String(result.run.error)));
+process.exit(1);
