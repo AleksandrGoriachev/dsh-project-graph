@@ -1,0 +1,106 @@
+{
+  "task": "0216",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "mustPass": [],
+    "reasons": {
+      "C1": "task-accept не вызывает регресс",
+      "C2": "нет блокирующей ветки регресса",
+      "C3": "tools/test.mjs не зовёт регресс",
+      "C4": "нет test/regress-gate.test.mjs",
+      "C5": "изменённый task-regress.mjs не покрыт тестом"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "C1",
+      "command": "node docs/tasks/0216/check.mjs c1",
+      "cwd": ".",
+      "covers": [
+        "docs/subagent-workflow/scripts/task-accept.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "behaviour"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "C2",
+      "command": "node docs/tasks/0216/check.mjs c2",
+      "cwd": ".",
+      "covers": [
+        "docs/subagent-workflow/scripts/task-accept.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "behaviour"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "C3",
+      "command": "node docs/tasks/0216/check.mjs c3",
+      "cwd": ".",
+      "covers": [
+        "tools/test.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "behaviour"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "C4",
+      "command": "node docs/tasks/0216/check.mjs c4",
+      "cwd": ".",
+      "covers": [
+        "test/regress-gate.test.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "behaviour"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "C5",
+      "command": "node docs/tasks/0216/check.mjs c5",
+      "cwd": ".",
+      "covers": [
+        "docs/subagent-workflow/scripts/task-regress.mjs",
+        "docs/subagent-workflow/scripts/task-accept.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "behaviour",
+        "coverage"
+      ]
+    }
+  ]
+}
