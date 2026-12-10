@@ -1,0 +1,210 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": "aab2412304b178101c3a37f809afd3ba",
+  "runKind": "accept",
+  "task": "0216",
+  "createdAt": "2026-11-11T21:44:13.116Z",
+  "headSha": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+  "contractCommit": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+  "criteriaSha256": "acdb6d155e2c1e83e24b11289c3961afb52f291b25672cefc3195bff80776941",
+  "criteriaJsonSha256": "2fd36f92768738446525cddb4f0685e018183ebebeb0fa891a851d54aa99977e",
+  "taskFileSha256": "575dcd660a58848b74e7f9bb588819e967d999808ddbbe8ca9b5ee2b3dbbab38",
+  "changedPaths": [
+    "docs/subagent-workflow/scripts/task-accept.mjs",
+    "docs/subagent-workflow/scripts/task-regress.mjs",
+    "docs/tasks/0216/criteria.lock",
+    "docs/tasks/0216/gates.jsonl",
+    "docs/tasks/0216/gates.jsonl.tip",
+    "docs/tasks/0216/red.json",
+    "docs/tasks/0216/verify.executor.json",
+    "docs/tasks/0216/verify.json",
+    "test/regress-gate.test.mjs",
+    "tools/test.mjs"
+  ],
+  "coverage": {
+    "declared": 6,
+    "covered": [
+      {
+        "path": "docs/subagent-workflow/scripts/task-accept.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "docs/subagent-workflow/scripts/task-regress.mjs",
+        "criterion": "C5"
+      },
+      {
+        "path": "test/regress-gate.test.mjs",
+        "criterion": "C4"
+      },
+      {
+        "path": "tools/test.mjs",
+        "criterion": "C3"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0216/check.mjs c1",
+      "exitCode": 0,
+      "durationMs": 1074,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "49e7cff17a645d899c4a54a629f6249fd6b6764dba9cd88732a20e96b8f77a13",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "OK c1: task-accept вызывает регресс\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0216/check.mjs c2",
+      "exitCode": 0,
+      "durationMs": 1364,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "90cd1bee87b4483ebfa537e549c6c547fcf19db5813bd89be0e5da475f58c5b3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "OK c2: провал регресса блокирует\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0216/check.mjs c3",
+      "exitCode": 0,
+      "durationMs": 1344,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "b74550f189ead5ddab28f7b02509e37c44d9517e670a05e442e85a85874cf3e2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "OK c3: ночной запуск зовёт регресс\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node docs/tasks/0216/check.mjs c4",
+      "exitCode": 0,
+      "durationMs": 89652,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e469f272701fa67f6a27198a0b186aa23db2ea791f6d796c866680c2c4c5c54f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "ok c1: task-accept вызывает task-regress и пишет сводку\nok c2: провал регресса блокирует accepted\nok c3: ночной запуск зовёт регресс и пробрасывает провал\nok c4: сломанная старая проверка валит приёмку; allowlist точечный и со сроком\nok SPEC 2.3.2: untrusted валит всегда, statuses[] не легализует\nok B4: ночной путь — явный --nightly, без флага регресса нет\nok allowlist: известный провал набора не красит первый прогон\nREGRESS-GATE TEST OK: 7/7\nOK c4: сломанная старая проверка валит приёмку\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node docs/tasks/0216/check.mjs c5",
+      "exitCode": 0,
+      "durationMs": 912,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "c84c25b81bda48a11c50acf97e87409dc2d7ba6c4270173d78d23f03c206e1fb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "OK c5: task-regress.mjs существует и покрыт\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 5,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "baseSha": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+    "contractCommit": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+    "criteriaJsonSha256": "2fd36f92768738446525cddb4f0685e018183ebebeb0fa891a851d54aa99977e",
+    "failed": 5,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "mustPass": [],
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C4",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C5",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "worktreeDigest": "16c7882839819978bd88c71f792fa141dda608d738e66e7e0d01a09a27fa3b1e",
+  "log": "verify.log"
+}
