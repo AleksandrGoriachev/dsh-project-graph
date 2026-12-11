@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "note": "Список только сокращается: записи удаляются по мере распила, новые имена в allowedFiles запрещены. Базовый срез 27.11.2026: семь нарушителей из задания 0395 и ещё пять, найденных инвентаризацией (anchors, obligations, scheduler, structure-validator, publish-public).",
+  "allowedFiles": [
+    "lib/anchors.js",
+    "lib/api.js",
+    "lib/client.js",
+    "lib/graph.js",
+    "lib/index.js",
+    "lib/obligations.js",
+    "lib/scheduler.js",
+    "lib/spawn.js",
+    "lib/structure-policy.js",
+    "tools/publish-public.mjs"
+  ],
+  "entries": [
+    {
+      "file": "lib/anchors.js",
+      "lines": 2371,
+      "reason": "Распил якорей: утверждение, привязка и редактор — в lib/anchors/*.js."
+    },
+    {
+      "file": "lib/api.js",
+      "lines": 9873,
+      "reason": "Распил API по маршрутам (выпуск, обмен, структура, запуски) — в lib/api/*.js."
+    },
+    {
+      "file": "lib/client.js",
+      "lines": 14283,
+      "reason": "Распил клиента: представление, состояние и запросы — в lib/client/*.js; цель 300–600 строк; +видимая причина ошибки обновления; +окна подтверждения вместо window.confirm; +карточка уборщика сессий (0664) — палитра и спека узла без модели; +поля уборщика сессий (0668)."
+    },
+    {
+      "file": "lib/graph.js",
+      "lines": 1602,
+      "reason": "Вынести чтение, запись и нормализацию графа — в lib/graph/*.js."
+    },
+    {
+      "file": "lib/index.js",
+      "lines": 1487,
+      "reason": "Вынести проводку узлов и хуков — в lib/index/*.js; оставить тонкий фасад."
+    },
+    {
+      "file": "lib/obligations.js",
+      "lines": 1432,
+      "reason": "Вынести виды обязательств и их проверки — в lib/obligations/*.js."
+    },
+    {
+      "file": "lib/scheduler.js",
+      "lines": 1880,
+      "reason": "Вынести таймер, план и доставку запусков — в lib/scheduler/*.js."
+    },
+    {
+      "file": "lib/spawn.js",
+      "lines": 2083,
+      "reason": "Распил spawn на гейты, маршрут и очередь (0391–0394); файл остаётся тонким фасадом."
+    },
+    {
+      "file": "lib/structure-policy.js",
+      "lines": 2783,
+      "reason": "Вынести правила записи структуры — в lib/structure-policy/*.js."
+    },
+    {
+      "file": "tools/publish-public.mjs",
+      "lines": 1177,
+      "reason": "Вынести шаги публикации (сборка, проверки, релиз) — в tools/publish/*.mjs."
+    }
+  ]
+}
