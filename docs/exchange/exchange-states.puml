@@ -1,0 +1,13 @@
+@startuml exchange-states
+title Жизненный цикл письма
+[*] --> written : в outbox
+written --> carried : carrier
+carried --> handed : сессия поднята
+handed --> applied : читатель + evidence
+handed --> deferred : нет ответа
+deferred --> handed : окно/повтор
+deferred --> expired : предел попыток
+applied --> [*]
+expired --> [*] : остаётся долгом
+note right of expired : «прочитано» не ставится
+@enduml
