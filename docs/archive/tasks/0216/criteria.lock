@@ -1,0 +1,131 @@
+{
+  "version": 3,
+  "task": "0216",
+  "taskFileSha256": "575dcd660a58848b74e7f9bb588819e967d999808ddbbe8ca9b5ee2b3dbbab38",
+  "criteriaSha256": "acdb6d155e2c1e83e24b11289c3961afb52f291b25672cefc3195bff80776941",
+  "criteriaJsonSha256": "2fd36f92768738446525cddb4f0685e018183ebebeb0fa891a851d54aa99977e",
+  "attackSha256": null,
+  "contractCommit": "cb43d0781667f63586e7134e1c23520a4d22bdc4",
+  "protected": [
+    {
+      "path": "docs/anchors.approval.json",
+      "sha256": "1b2ed5762c543e87697181161ba957753eac2962c6c5e797564db1a5c8e35be7"
+    },
+    {
+      "path": "docs/anchors.json",
+      "sha256": "2ef49fc73e1cbffb7267756249ed95918bc95aeb3747976ac6430b41e59bfa68"
+    },
+    {
+      "path": "presets/lock.json",
+      "sha256": "d8c05b845746cf0cb69747a30dddf999e15d4d6d8fa4172e6c3950fd3bca5241"
+    },
+    {
+      "path": "presets/release-1.json",
+      "sha256": "05ee92f4be2ca86d52ae1ee1b7825dee48b6a7338fe12b569bbba31a59971108"
+    },
+    {
+      "path": "structure/graph.json",
+      "sha256": "8c22437897156d8cb631c62c2510bb0d28c823534e554ac3028470c3479ff3a4"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "docs/subagent-workflow/scripts/task-accept.mjs",
+      "docs/subagent-workflow/scripts/task-regress.mjs",
+      "tools/test.mjs",
+      "checks/0207-regress-gate.mjs",
+      "test/regress-gate.test.mjs",
+      "docs/tasks/0216/**"
+    ],
+    "protectedPaths": [
+      "structure/**",
+      "docs/anchors.json",
+      "docs/anchors.approval.json",
+      "presets/**"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0216/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node docs/tasks/0216/check.mjs c1",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "docs/subagent-workflow/scripts/task-accept.mjs"
+        ],
+        "tags": [
+          "behaviour"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node docs/tasks/0216/check.mjs c2",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "docs/subagent-workflow/scripts/task-accept.mjs"
+        ],
+        "tags": [
+          "behaviour"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node docs/tasks/0216/check.mjs c3",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "tools/test.mjs"
+        ],
+        "tags": [
+          "behaviour"
+        ]
+      },
+      {
+        "id": "C4",
+        "command": "node docs/tasks/0216/check.mjs c4",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "test/regress-gate.test.mjs"
+        ],
+        "tags": [
+          "behaviour"
+        ]
+      },
+      {
+        "id": "C5",
+        "command": "node docs/tasks/0216/check.mjs c5",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "docs/subagent-workflow/scripts/task-accept.mjs",
+          "docs/subagent-workflow/scripts/task-regress.mjs"
+        ],
+        "tags": [
+          "behaviour",
+          "coverage"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-11-11T21:38:04.472Z",
+  "tool": "subagent-workflow/2.6.81"
+}
