@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/structure-integration/installed-record.schema.json",
+  "title": "structure-integration installed record",
+  "type": "object",
+  "required": [
+    "plugin",
+    "version",
+    "artifactSha256",
+    "templateSha256",
+    "contract",
+    "structureContract",
+    "baseline",
+    "overrides",
+    "consentId",
+    "status",
+    "needsPeer",
+    "workspaceRequirements",
+    "workspace",
+    "folder",
+    "uid",
+    "source",
+    "installedAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "plugin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "artifactSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "templateSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "contract": {
+      "type": "string",
+      "minLength": 1
+    },
+    "structureContract": {
+      "type": "integer",
+      "const": 1
+    },
+    "baseline": {
+      "type": "object"
+    },
+    "overrides": {
+      "type": "object"
+    },
+    "consentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "installed",
+        "disabled",
+        "removed"
+      ]
+    },
+    "needsPeer": {
+      "type": "boolean"
+    },
+    "workspaceRequirements": {
+      "$ref": "#/$defs/workspaceRequirements"
+    },
+    "workspace": {
+      "type": "string",
+      "minLength": 1
+    },
+    "folder": {
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:)(?!/).+$"
+    },
+    "uid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "library",
+        "exchange",
+        "package",
+        "manual"
+      ]
+    },
+    "installedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "workspaceRequirements": {
+      "type": "object",
+      "required": [
+        "curator",
+        "skillCritic",
+        "auditor"
+      ],
+      "properties": {
+        "curator": {
+          "type": "object",
+          "required": [
+            "required",
+            "peer",
+            "autoCreate"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean",
+              "const": true
+            },
+            "peer": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "skillCritic": {
+          "type": "object",
+          "required": [
+            "external",
+            "autoCreate"
+          ],
+          "properties": {
+            "external": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "auditor": {
+          "type": "object",
+          "required": [
+            "external",
+            "autoCreate"
+          ],
+          "properties": {
+            "external": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,22 @@
+@startuml exchange-sequence
+title Доставка и подтверждение при workspace-write
+actor SA as "Сессия A"
+participant OA as "A/outbox"
+participant C as "carrier"
+participant IB as "B/inbox"
+participant SB as "Сессия B"
+participant OB as "B/outbox"
+participant LG as "ledger"
+
+SA -> OA : письмо (Message-ID, fsync)
+C -> OA : claim (wx)
+C -> IB : tmp + fsync + rename
+C -> LG : carried {msgId}
+SB -> IB : читает письмо
+SB -> SB : применяет (идемпотентно по msgId)
+SB -> OB : ack/answer (In-Reply-To)
+C -> OB : claim
+C -> LG : applied {msgId, by, evidence}
+C -> OA : квитанция (в inbox A)
+note over SB : «прочитано» ставит только читатель
+@enduml
