@@ -1,0 +1,42 @@
+@startuml exchange-components
+title Обмен при workspace-write — структура механизма (целевая)
+left to right direction
+skinparam nodesep 30
+skinparam ranksep 60
+skinparam packageStyle rectangle
+
+package "Воркспейс A" {
+  [Сессия A] as SA
+  folder "coordination/outbox" as OA
+  folder "coordination/inbox" as IA
+  [state: cursor/lease/seen] as TA
+  file "channel.json" as RA
+}
+package "Воркспейс B" {
+  [Сессия B] as SB
+  folder "coordination/inbox" as IB
+  folder "coordination/outbox" as OB
+  [state: cursor/lease/seen] as TB
+  file "channel.json" as RB
+}
+package "Хост (плагин)" {
+  [carrier.js claim/deliver] as C
+  [ledger.js] as L
+  [decider.js] as K
+  database "runs/store" as RS
+}
+
+SA --> OA : пишет письмо (внутри корня)
+IA --> SA : читает доставленное
+SA --> TA : курсор/lease
+RA --> C : реестр
+C --> OA : забирает (wx claim)
+C --> IB : атомарно кладёт
+C --> OB : забирает квитанцию
+C --> IA : кладёт квитанцию
+SB --> OB : пишет ack/answer
+IB --> SB : читает
+K --> C : кому и когда
+C --> L : carried/applied
+L --> RS
+@enduml
