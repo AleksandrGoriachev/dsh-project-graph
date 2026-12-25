@@ -1,0 +1,146 @@
+{
+  "schema": "schemas/department.schema.json",
+  "value": {
+    "departmentId": "example-department",
+    "name": "Example department",
+    "version": "1.2.0",
+    "structureContract": 1,
+    "requires": {
+      "dsh-project-graph": ">=1.1.0 <2.0.0",
+      "dsh": ">=0.2.2-rc.5 <0.4.0"
+    },
+    "capabilities": [
+      "template",
+      "analysis",
+      "notice",
+      "automation"
+    ],
+    "template": {
+      "nodes": [
+        {
+          "id": "orchestrator",
+          "classId": "orchestrator",
+          "role": "coordinator",
+          "prompt": "Coordinate the department and delegate analysis to the read-only analyst.",
+          "model": "deepseek-v4.1-flash",
+          "agentPreset": "standard"
+        },
+        {
+          "id": "analyst",
+          "classId": "analyst",
+          "role": "analyst",
+          "prompt": "Analyze the workspace read-only and return findings.",
+          "model": "deepseek-v4.1-flash",
+          "agentPreset": "readOnly"
+        }
+      ],
+      "edges": [
+        {
+          "from": "orchestrator",
+          "to": "analyst",
+          "kind": "delegation"
+        },
+        {
+          "from": "analyst",
+          "to": "orchestrator",
+          "kind": "report"
+        }
+      ]
+    },
+    "scope": {
+      "editStructure": false
+    },
+    "roles": {
+      "analysis": {
+        "readOnly": true,
+        "writeTools": false,
+        "shellWrite": false,
+        "agentPreset": "readOnly"
+      }
+    },
+    "guards": [
+      {
+        "guardId": "skills-write",
+        "protectedPaths": [
+          "skills/**",
+          "presets/**"
+        ],
+        "writers": [
+          "curator"
+        ],
+        "capabilities": [
+          "writeSkills"
+        ],
+        "requiredCapability": "writeSkills",
+        "writeGate": true,
+        "shellGate": true,
+        "nonWriterPreset": "readOnly",
+        "shellNonWriterPreset": "readOnly"
+      }
+    ],
+    "workspaceRequirements": {
+      "curator": {
+        "required": true,
+        "peer": true,
+        "autoCreate": false
+      },
+      "skillCritic": {
+        "external": true,
+        "autoCreate": false
+      },
+      "auditor": {
+        "external": true,
+        "autoCreate": false
+      }
+    },
+    "consent": {
+      "consentId": "consent-example-0001",
+      "departmentId": "example-department",
+      "pluginVersion": "1.2.0",
+      "artifactSha256": "9859c5a1e1b1f730e98bbad88cc02e0fe9bbf13f4a4349caf90495add777ca0c",
+      "structureContract": 1,
+      "actions": [
+        "read-only-analysis"
+      ],
+      "model": {
+        "provider": "deepseek",
+        "model": "deepseek-v4.1-flash",
+        "reasoningEffort": "medium"
+      },
+      "estimate": {
+        "tokens": 40000,
+        "cost": 0.1,
+        "currency": "USD"
+      },
+      "status": "pending",
+      "at": "2026-12-22T11:00:00.000Z",
+      "by": "host",
+      "expiresAt": "2026-12-29T11:00:00.000Z",
+      "reason": "awaiting owner confirmation",
+      "idempotencyKey": "example-department-consent-1.2.0"
+    },
+    "notice": {
+      "installNoteId": "ae8fedcd0fa1e313770710fd9b74508dba0ca6a9e01b0fec8ac560e149b4bf6e",
+      "singleNotification": true
+    },
+    "actorContext": {
+      "sessionId": "session-example",
+      "runId": "run-example",
+      "nodeId": "orchestrator",
+      "classId": "orchestrator",
+      "department": "example-department",
+      "scope": "workspace",
+      "resolvedBy": "host",
+      "resolvedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "ui": {
+      "slot": "structure-integration",
+      "phase": 2
+    }
+  },
+  "expect": {
+    "valid": false,
+    "keyword": "required",
+    "path": "$.consent.scope"
+  }
+}

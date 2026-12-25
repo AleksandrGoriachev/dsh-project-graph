@@ -1,0 +1,75 @@
+{
+  "installNoteId": "ae8fedcd0fa1e313770710fd9b74508dba0ca6a9e01b0fec8ac560e149b4bf6e",
+  "departmentId": "example-department",
+  "departmentVersion": "1.2.0",
+  "pluginVersion": "1.2.0",
+  "artifactSha256": "9859c5a1e1b1f730e98bbad88cc02e0fe9bbf13f4a4349caf90495add777ca0c",
+  "templateSha256": "f163da1794aec52d357234e067e6e1afc491bb46f71b653b180f5c54b3ad0c9f",
+  "structureContract": 1,
+  "requires": {
+    "dsh-project-graph": ">=1.1.0 <2.0.0",
+    "dsh": ">=0.2.2-rc.5 <0.4.0"
+  },
+  "capabilities": [
+    "template",
+    "analysis",
+    "notice",
+    "automation"
+  ],
+  "nodes": [
+    {
+      "id": "orchestrator",
+      "classId": "orchestrator",
+      "role": "coordinator",
+      "prompt": "Coordinate the department and delegate analysis to the read-only analyst.",
+      "model": "deepseek-v4.1-flash",
+      "agentPreset": "standard"
+    },
+    {
+      "id": "analyst",
+      "classId": "analyst",
+      "role": "analyst",
+      "prompt": "Analyze the workspace read-only and return findings.",
+      "model": "deepseek-v4.1-flash",
+      "agentPreset": "readOnly"
+    }
+  ],
+  "folder": "departments/example-department",
+  "uid": "dept-example-0001",
+  "orchestrator": "orchestrator",
+  "sessions": [
+    {
+      "nodeId": "orchestrator",
+      "preset": "standard"
+    },
+    {
+      "nodeId": "analyst",
+      "preset": "readOnly",
+      "readOnly": true
+    }
+  ],
+  "presets": [
+    "standard",
+    "readOnly"
+  ],
+  "guardedPaths": [
+    "skills/**",
+    "presets/**"
+  ],
+  "workspaceRequirements": {
+    "curator": {
+      "required": true,
+      "peer": true,
+      "autoCreate": false
+    },
+    "skillCritic": {
+      "external": true,
+      "autoCreate": false
+    },
+    "auditor": {
+      "external": true,
+      "autoCreate": false
+    }
+  },
+  "consentId": "consent-example-0001"
+}

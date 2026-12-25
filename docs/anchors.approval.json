@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "anchors": "docs/anchors.json",
+  "algo": "sha256",
+  "hash": "3b137675360452056546840c140752c978ca9bb4d3b9935d8626c4a174c5b487",
+  "bytes": 6009,
+  "layer": "project",
+  "sides": "project",
+  "enforcedBy": "nodes",
+  "by": [
+    "пользователь"
+  ],
+  "at": "2026-12-19T21:23:32.194Z",
+  "publicKeyFingerprint": "6eb4af89734cda7a",
+  "signature": {
+    "keyId": "human-1",
+    "algo": "ed25519",
+    "covers": "hash+by+at",
+    "value": "HI0/02ftG2iDt4JSyGpmQhOQ1xqvXfeg7R8etAImZi26EuuARJD0kU0o5bnURiRc7GE9H1Ju7IwpYJu0TIEhCw=="
+  }
+}

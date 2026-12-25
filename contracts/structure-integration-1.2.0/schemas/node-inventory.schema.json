@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/structure-integration/node-inventory.schema.json",
+  "title": "structure-integration node-inventory",
+  "type": "object",
+  "required": [
+    "generatedAt",
+    "workspace",
+    "nodes",
+    "libraryEntries"
+  ],
+  "properties": {
+    "generatedAt": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Timestamp of the inventory snapshot."
+    },
+    "workspace": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Workspace id from installed-record.workspace, not a filesystem path."
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Installed library nodes with identity, class mapping, evaluation state and effective nodeRef fields when evaluable.",
+      "items": {
+        "type": "object",
+        "required": [
+          "workspace",
+          "departmentId",
+          "departmentVersion",
+          "nodeId",
+          "classIdDeclared",
+          "classIdDerived",
+          "classIdMismatch",
+          "evaluable",
+          "skipReason",
+          "modelStatus"
+        ],
+        "properties": {
+          "workspace": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Workspace id from installed-record.workspace, not a filesystem path."
+          },
+          "departmentId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "departmentVersion": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+          },
+          "nodeId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "classIdDeclared": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "Class id declared by the library/department entry."
+          },
+          "classIdDerived": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "Class id derived by effective class mapping, or null when mapping is unresolved."
+          },
+          "classIdMismatch": {
+            "type": "boolean",
+            "description": "True when the derived class differs from the declared class or is unresolved."
+          },
+          "evaluable": {
+            "type": "boolean",
+            "description": "True when all effective nodeRef fields are present and class/model resolution succeeded."
+          },
+          "skipReason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Reason why the node is not evaluable; null when evaluable."
+          },
+          "modelStatus": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Effective provider/model resolution status, for example resolved, model-ambiguous, model-unresolved or model-unavailable."
+          },
+          "classId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "Effective class id."
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agentPreset": {
+            "type": "string",
+            "minLength": 1
+          },
+          "promptSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "templateSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "artifactSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "configSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "folder": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:)(?!/).+$",
+            "description": "Relative folder from the installed record; never an absolute path."
+          },
+          "uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "Declared role slug."
+          }
+        },
+        "if": {
+          "properties": {
+            "evaluable": {
+              "const": true
+            }
+          },
+          "required": [
+            "evaluable"
+          ]
+        },
+        "then": {
+          "required": [
+            "classId",
+            "provider",
+            "model",
+            "agentPreset",
+            "promptSha256",
+            "templateSha256",
+            "artifactSha256",
+            "configSha256"
+          ]
+        },
+        "additionalProperties": false
+      }
+    },
+    "libraryEntries": {
+      "type": "array",
+      "description": "Uninstalled or template library entries; template data only, not effective installed nodes.",
+      "items": {
+        "$ref": "#/$defs/libraryEntry"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "libraryEntry": {
+      "type": "object",
+      "required": [
+        "departmentId",
+        "departmentVersion",
+        "nodeId",
+        "classId",
+        "role",
+        "model",
+        "agentPreset",
+        "promptSha256",
+        "templateSha256",
+        "artifactSha256",
+        "evaluable",
+        "skipReason"
+      ],
+      "properties": {
+        "departmentId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "departmentVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "nodeId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "classId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional explicit provider from the library entry; effective provider lives in nodes[]."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agentPreset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "promptSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "templateSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "artifactSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evaluable": {
+          "type": "boolean"
+        },
+        "skipReason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

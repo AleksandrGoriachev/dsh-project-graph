@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "contract": "structure-integration",
+  "version": "1.0.0",
+  "apiVersion": "v1",
+  "structureContract": 1,
+  "mode": "verify",
+  "modes": [
+    "verify"
+  ],
+  "manifestSha256": "1e18c986fbea93aac8a896c5d9804c8563d32e649020601b9af215c292d24973",
+  "packageSha256": "a8db796cd28c7f1366515107a32045d8a574df980112f6a89b9f080298b82763",
+  "checks": [
+    {
+      "name": "manifest",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "sha256",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "schemas",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "examples",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "mustPass",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "mustFail",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "report",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "mustPass": {
+    "total": 12,
+    "passed": 12
+  },
+  "mustFail": {
+    "total": 69,
+    "rejected": 69
+  },
+  "compat": {
+    "ok": true,
+    "previousVersion": null,
+    "apiVersion": "v1",
+    "breaking": false
+  },
+  "errors": [],
+  "checkedAt": "2026-12-22T11:00:00.000Z",
+  "tool": "contract-gate/1.0.0"
+}

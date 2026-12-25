@@ -1,0 +1,23 @@
+{
+  "schema": "schemas/guard.schema.json",
+  "value": {
+    "guardId": "skills-write",
+    "protectedPaths": [],
+    "writers": [
+      "curator"
+    ],
+    "capabilities": [
+      "writeSkills"
+    ],
+    "requiredCapability": "writeSkills",
+    "writeGate": true,
+    "shellGate": true,
+    "nonWriterPreset": "readOnly",
+    "shellNonWriterPreset": "readOnly"
+  },
+  "expect": {
+    "valid": false,
+    "keyword": "minItems",
+    "path": "$.protectedPaths"
+  }
+}
