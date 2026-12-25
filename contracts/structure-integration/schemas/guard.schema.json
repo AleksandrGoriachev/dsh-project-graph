@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/structure-integration/guard.schema.json",
+  "title": "structure-integration write/shell guard",
+  "type": "object",
+  "required": [
+    "protectedPaths",
+    "writers",
+    "capabilities",
+    "requiredCapability",
+    "writeGate",
+    "shellGate",
+    "nonWriterPreset",
+    "shellNonWriterPreset"
+  ],
+  "properties": {
+    "guardId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "protectedPaths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "writers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "curator"
+        ]
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "writeSkills"
+        ]
+      }
+    },
+    "requiredCapability": {
+      "type": "string",
+      "const": "writeSkills"
+    },
+    "writeGate": {
+      "type": "boolean",
+      "const": true
+    },
+    "shellGate": {
+      "type": "boolean",
+      "const": true
+    },
+    "nonWriterPreset": {
+      "type": "string",
+      "const": "readOnly"
+    },
+    "shellNonWriterPreset": {
+      "type": "string",
+      "const": "readOnly"
+    }
+  },
+  "additionalProperties": false
+}

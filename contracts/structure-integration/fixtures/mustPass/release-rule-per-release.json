@@ -1,0 +1,22 @@
+{
+  "schema": "schemas/release-rule.schema.json",
+  "value": {
+    "approvalMode": "per-release",
+    "approvalBy": "owner",
+    "approvedAt": "2026-12-22T11:00:00.000Z",
+    "scope": {
+      "version": "1.2.0",
+      "contract": "structure-integration",
+      "breaking": false,
+      "department": "example-department"
+    },
+    "contractGate": {
+      "required": true,
+      "report": "contract-gate-report.json"
+    },
+    "autoPublish": false
+  },
+  "expect": {
+    "valid": true
+  }
+}
