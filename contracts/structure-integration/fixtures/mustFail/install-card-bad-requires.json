@@ -1,0 +1,33 @@
+{
+  "schema": "schemas/install-card.schema.json",
+  "value": {
+    "plugin": "example-department",
+    "package": "dsh-plugin-example-department",
+    "version": "1.2.0",
+    "artifactUrl": "https://example.invalid/artifacts/dsh-plugin-example-department-1.2.0.tgz",
+    "artifactSha256": "9859c5a1e1b1f730e98bbad88cc02e0fe9bbf13f4a4349caf90495add777ca0c",
+    "engines": {
+      "dsh": ">=0.2.2-rc.5 <0.4.0",
+      "node": ">=20"
+    },
+    "structureContract": 1,
+    "capabilities": [
+      "template",
+      "analysis",
+      "notice",
+      "automation"
+    ],
+    "requires": {
+      "dsh-project-graph": ">=1.0.0 <2.0.0",
+      "dsh": ">=0.2.2-rc.5 <0.4.0"
+    },
+    "lifecycle": {
+      "link": "https://example.invalid/docs/example-department-lifecycle"
+    }
+  },
+  "expect": {
+    "valid": false,
+    "keyword": "pattern",
+    "path": "$.requires.dsh-project-graph"
+  }
+}

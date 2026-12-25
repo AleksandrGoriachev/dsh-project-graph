@@ -1,0 +1,53 @@
+{
+  "schema": "schemas/consent.schema.json",
+  "value": {
+    "consentId": "consent-standing-0001",
+    "departmentId": "example-department",
+    "pluginVersion": "1.2.0",
+    "artifactSha256": "9859c5a1e1b1f730e98bbad88cc02e0fe9bbf13f4a4349caf90495add777ca0c",
+    "structureContract": 1,
+    "mode": "standing",
+    "standing": true,
+    "targetSet": "host-local",
+    "scope": {
+      "tasks": false,
+      "workflowArtifacts": false,
+      "handover": false,
+      "anchors": false,
+      "releases": false,
+      "git": false,
+      "exchangeLetters": false,
+      "sessions": false,
+      "rawSessions": false,
+      "credentials": false,
+      "foreignWorkspaces": false,
+      "externalTraining": false,
+      "nodeMetadata": true,
+      "nodePrompts": false,
+      "nodeRuns": false
+    },
+    "actions": [
+      "read-only-analysis"
+    ],
+    "model": {
+      "provider": "deepseek",
+      "model": "deepseek-v4.1-flash",
+      "reasoningEffort": "medium"
+    },
+    "estimate": {
+      "tokens": 40000,
+      "cost": 0.1,
+      "currency": "USD"
+    },
+    "status": "granted",
+    "at": "2026-12-25T10:00:00.000Z",
+    "revokedAt": null,
+    "reason": "install-level standing consent for nodeMetadata",
+    "idempotencyKey": "example-department-standing-consent-1.2.0"
+  },
+  "expect": {
+    "valid": false,
+    "keyword": "required",
+    "path": "$.by"
+  }
+}

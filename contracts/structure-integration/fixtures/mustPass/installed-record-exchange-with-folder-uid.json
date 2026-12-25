@@ -1,0 +1,49 @@
+{
+  "schema": "schemas/installed-record.schema.json",
+  "value": {
+    "plugin": "example-department",
+    "version": "1.2.0",
+    "artifactSha256": "9859c5a1e1b1f730e98bbad88cc02e0fe9bbf13f4a4349caf90495add777ca0c",
+    "templateSha256": "f163da1794aec52d357234e067e6e1afc491bb46f71b653b180f5c54b3ad0c9f",
+    "contract": "structure-integration",
+    "structureContract": 1,
+    "baseline": {
+      "departmentId": "example-department",
+      "departmentVersion": "1.2.0",
+      "consentId": "consent-example-0001"
+    },
+    "overrides": {
+      "ui": {
+        "slot": "structure-integration",
+        "phase": 2
+      }
+    },
+    "consentId": "consent-example-0001",
+    "status": "installed",
+    "needsPeer": true,
+    "workspaceRequirements": {
+      "curator": {
+        "required": true,
+        "peer": true,
+        "autoCreate": false
+      },
+      "skillCritic": {
+        "external": true,
+        "autoCreate": false
+      },
+      "auditor": {
+        "external": true,
+        "autoCreate": false
+      }
+    },
+    "workspace": "example-workspace",
+    "folder": "departments/example-department",
+    "uid": "dept-example-0001",
+    "source": "exchange",
+    "installedAt": "2026-12-22T11:00:00.000Z",
+    "updatedAt": "2026-12-22T11:05:00.000Z"
+  },
+  "expect": {
+    "valid": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "schemas/notice.schema.json",
+  "value": {
+    "installNoteId": "bad",
+    "consentId": "consent-example-0001",
+    "departmentId": "example-department",
+    "dedupeKey": "install-note:ae8fedcd0fa1e313770710fd9b74508dba0ca6a9e01b0fec8ac560e149b4bf6e",
+    "singleNotification": true,
+    "status": "pending-confirmation",
+    "createdBy": "host",
+    "createdAt": "2026-12-22T11:00:00.000Z"
+  },
+  "expect": {
+    "valid": false,
+    "keyword": "pattern",
+    "path": "$.installNoteId"
+  }
+}

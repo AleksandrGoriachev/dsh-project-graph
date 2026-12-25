@@ -1,0 +1,731 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/structure-integration/department.schema.json",
+  "title": "structure-integration department.json",
+  "type": "object",
+  "required": [
+    "departmentId",
+    "name",
+    "version",
+    "structureContract",
+    "requires",
+    "capabilities",
+    "template",
+    "scope",
+    "roles",
+    "guards",
+    "workspaceRequirements",
+    "consent",
+    "notice",
+    "actorContext",
+    "ui"
+  ],
+  "properties": {
+    "departmentId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "structureContract": {
+      "type": "integer",
+      "const": 1
+    },
+    "requires": {
+      "$ref": "#/$defs/requires"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "template",
+          "analysis",
+          "notice",
+          "automation"
+        ]
+      }
+    },
+    "template": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "editStructure"
+      ],
+      "properties": {
+        "editStructure": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "roles": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "analysis": {
+          "$ref": "#/$defs/analysisRole"
+        }
+      },
+      "additionalProperties": false
+    },
+    "guards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/guard"
+      }
+    },
+    "workspaceRequirements": {
+      "$ref": "#/$defs/workspaceRequirements"
+    },
+    "consent": {
+      "$ref": "#/$defs/consent"
+    },
+    "notice": {
+      "$ref": "#/$defs/notice"
+    },
+    "actorContext": {
+      "$ref": "#/$defs/actorContext"
+    },
+    "ui": {
+      "type": "object",
+      "required": [
+        "slot",
+        "phase"
+      ],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "phase": {
+          "type": "integer",
+          "const": 2
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "required": [
+      "capabilities"
+    ],
+    "properties": {
+      "capabilities": {
+        "type": "array",
+        "contains": {
+          "const": "analysis"
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "roles": {
+        "required": [
+          "analysis"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "requires": {
+      "type": "object",
+      "required": [
+        "dsh-project-graph",
+        "dsh"
+      ],
+      "properties": {
+        "dsh-project-graph": {
+          "type": "string",
+          "pattern": "^>=1\\.1\\.0 <2\\.0\\.0$"
+        },
+        "dsh": {
+          "type": "string",
+          "pattern": "^>=0\\.2\\.2-rc\\.5 <0\\.4\\.0$"
+        }
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "classId",
+        "role",
+        "prompt",
+        "model",
+        "agentPreset"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "classId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agentPreset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "guard": {
+      "type": "object",
+      "required": [
+        "protectedPaths",
+        "writers",
+        "capabilities",
+        "requiredCapability",
+        "writeGate",
+        "shellGate",
+        "nonWriterPreset",
+        "shellNonWriterPreset"
+      ],
+      "properties": {
+        "guardId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "protectedPaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "writers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "curator"
+            ]
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "writeSkills"
+            ]
+          }
+        },
+        "requiredCapability": {
+          "type": "string",
+          "const": "writeSkills"
+        },
+        "writeGate": {
+          "type": "boolean",
+          "const": true
+        },
+        "shellGate": {
+          "type": "boolean",
+          "const": true
+        },
+        "nonWriterPreset": {
+          "type": "string",
+          "const": "readOnly"
+        },
+        "shellNonWriterPreset": {
+          "type": "string",
+          "const": "readOnly"
+        }
+      },
+      "additionalProperties": false
+    },
+    "workspaceRequirements": {
+      "type": "object",
+      "required": [
+        "curator",
+        "skillCritic",
+        "auditor"
+      ],
+      "properties": {
+        "curator": {
+          "type": "object",
+          "required": [
+            "required",
+            "peer",
+            "autoCreate"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean",
+              "const": true
+            },
+            "peer": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "skillCritic": {
+          "type": "object",
+          "required": [
+            "external",
+            "autoCreate"
+          ],
+          "properties": {
+            "external": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "auditor": {
+          "type": "object",
+          "required": [
+            "external",
+            "autoCreate"
+          ],
+          "properties": {
+            "external": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "consent": {
+      "type": "object",
+      "required": [
+        "consentId",
+        "departmentId",
+        "pluginVersion",
+        "artifactSha256",
+        "structureContract",
+        "scope",
+        "actions",
+        "model",
+        "estimate",
+        "status",
+        "at",
+        "by",
+        "expiresAt",
+        "reason",
+        "idempotencyKey"
+      ],
+      "properties": {
+        "consentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "departmentId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "pluginVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "artifactSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "structureContract": {
+          "type": "integer",
+          "const": 1
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "tasks",
+            "workflowArtifacts",
+            "handover",
+            "anchors",
+            "releases",
+            "git",
+            "exchangeLetters",
+            "sessions",
+            "rawSessions",
+            "credentials",
+            "foreignWorkspaces",
+            "externalTraining"
+          ],
+          "properties": {
+            "tasks": {
+              "type": "boolean"
+            },
+            "workflowArtifacts": {
+              "type": "boolean"
+            },
+            "handover": {
+              "type": "boolean"
+            },
+            "anchors": {
+              "type": "boolean"
+            },
+            "releases": {
+              "type": "boolean"
+            },
+            "git": {
+              "type": "boolean"
+            },
+            "exchangeLetters": {
+              "type": "boolean"
+            },
+            "sessions": {
+              "type": "boolean",
+              "const": false,
+              "default": false,
+              "description": "Sessions are excluded from the default consent."
+            },
+            "rawSessions": {
+              "type": "boolean",
+              "default": false,
+              "description": "Raw sessions require a separate opt-in consent record."
+            },
+            "credentials": {
+              "type": "boolean",
+              "const": false,
+              "description": "Credentials are never part of this consent."
+            },
+            "foreignWorkspaces": {
+              "type": "boolean",
+              "const": false,
+              "description": "Foreign workspaces are excluded."
+            },
+            "externalTraining": {
+              "type": "boolean",
+              "const": false,
+              "description": "External training requires separate consent."
+            },
+            "nodeMetadata": {
+              "type": "boolean",
+              "default": false,
+              "description": "Node-scoped metadata is opt-in per target; host enforcement is a product task."
+            },
+            "nodePrompts": {
+              "type": "boolean",
+              "default": false,
+              "description": "Node-scoped prompts are opt-in per target; host enforcement is a product task."
+            },
+            "nodeRuns": {
+              "type": "boolean",
+              "default": false,
+              "description": "Node-scoped runs are opt-in per target; host enforcement is a product task."
+            }
+          },
+          "additionalProperties": false
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "workspace"
+            ],
+            "properties": {
+              "workspace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "departmentId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "nodeId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              }
+            },
+            "if": {
+              "required": [
+                "nodeId"
+              ]
+            },
+            "then": {
+              "required": [
+                "departmentId"
+              ]
+            },
+            "additionalProperties": false
+          }
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "read-only-analysis"
+            ]
+          }
+        },
+        "model": {
+          "type": "object",
+          "required": [
+            "provider",
+            "model"
+          ],
+          "properties": {
+            "provider": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reasoningEffort": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "estimate": {
+          "type": "object",
+          "required": [
+            "tokens",
+            "cost",
+            "currency"
+          ],
+          "properties": {
+            "tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cost": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "additionalProperties": false
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "granted",
+            "declined",
+            "expired",
+            "revoked"
+          ],
+          "default": "pending"
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expiresAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "notice": {
+      "type": "object",
+      "required": [
+        "installNoteId",
+        "singleNotification"
+      ],
+      "properties": {
+        "installNoteId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "singleNotification": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "actorContext": {
+      "type": "object",
+      "required": [
+        "sessionId",
+        "runId",
+        "nodeId",
+        "classId",
+        "department",
+        "scope",
+        "resolvedBy"
+      ],
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "department": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolvedBy": {
+          "type": "string",
+          "const": "host"
+        },
+        "resolvedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "analysisRole": {
+      "type": "object",
+      "required": [
+        "readOnly",
+        "writeTools",
+        "shellWrite",
+        "agentPreset"
+      ],
+      "properties": {
+        "readOnly": {
+          "type": "boolean",
+          "const": true
+        },
+        "writeTools": {
+          "type": "boolean",
+          "const": false
+        },
+        "shellWrite": {
+          "type": "boolean",
+          "const": false
+        },
+        "agentPreset": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "workspace": "example-workspace",
+  "departmentId": "example-department",
+  "departmentVersion": "1.2.0",
+  "nodeId": "analyst",
+  "classId": "analyst",
+  "provider": "deepseek",
+  "model": "deepseek-v4.1-flash",
+  "agentPreset": "readOnly",
+  "promptSha256": "1a741f5fc0caa0fe901d152ab5b43c822dcdf1a0cbc0d01c88031885bbcb2bed",
+  "templateSha256": "ccbafaa6e0f9b15c27a3e2952f9b571d32f066f7af0213f17049d194c6fccba3",
+  "artifactSha256": "70d3013f575ab4670448c91102389f6f9c0cca84e9c4fb14dee9155cc95d3089",
+  "configSha256": "57fb69ab2dd72115c7729d4a365041d4159ddeddc4d1b46a2fe77e30300baa48",
+  "folder": "departments/example-department",
+  "uid": "example-node-1",
+  "role": "analyst"
+}

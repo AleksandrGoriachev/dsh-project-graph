@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/structure-integration/install-note.schema.json",
+  "title": "structure-integration install note",
+  "type": "object",
+  "required": [
+    "installNoteId",
+    "departmentId",
+    "departmentVersion",
+    "pluginVersion",
+    "artifactSha256",
+    "templateSha256",
+    "structureContract",
+    "requires",
+    "capabilities",
+    "nodes",
+    "folder",
+    "uid",
+    "orchestrator",
+    "sessions",
+    "presets",
+    "guardedPaths",
+    "workspaceRequirements"
+  ],
+  "properties": {
+    "installNoteId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "departmentId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "departmentVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "pluginVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "artifactSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "templateSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "structureContract": {
+      "type": "integer",
+      "const": 1
+    },
+    "requires": {
+      "$ref": "#/$defs/requires"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "template",
+          "analysis",
+          "notice",
+          "automation"
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "folder": {
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:)(?!/).+$"
+    },
+    "uid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "orchestrator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/session"
+      }
+    },
+    "presets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "guardedPaths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "workspaceRequirements": {
+      "$ref": "#/$defs/workspaceRequirements"
+    },
+    "consentId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "requires": {
+      "type": "object",
+      "required": [
+        "dsh-project-graph",
+        "dsh"
+      ],
+      "properties": {
+        "dsh-project-graph": {
+          "type": "string",
+          "pattern": "^>=1\\.1\\.0 <2\\.0\\.0$"
+        },
+        "dsh": {
+          "type": "string",
+          "pattern": "^>=0\\.2\\.2-rc\\.5 <0\\.4\\.0$"
+        }
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "classId",
+        "role",
+        "prompt",
+        "model",
+        "agentPreset"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "classId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agentPreset": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "nodeId",
+        "preset"
+      ],
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "preset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readOnly": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "workspaceRequirements": {
+      "type": "object",
+      "required": [
+        "curator",
+        "skillCritic",
+        "auditor"
+      ],
+      "properties": {
+        "curator": {
+          "type": "object",
+          "required": [
+            "required",
+            "peer",
+            "autoCreate"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean",
+              "const": true
+            },
+            "peer": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "skillCritic": {
+          "type": "object",
+          "required": [
+            "external",
+            "autoCreate"
+          ],
+          "properties": {
+            "external": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "auditor": {
+          "type": "object",
+          "required": [
+            "external",
+            "autoCreate"
+          ],
+          "properties": {
+            "external": {
+              "type": "boolean",
+              "const": true
+            },
+            "autoCreate": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

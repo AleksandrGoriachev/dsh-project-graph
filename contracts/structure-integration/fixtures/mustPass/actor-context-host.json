@@ -1,0 +1,16 @@
+{
+  "schema": "schemas/actor-context.schema.json",
+  "value": {
+    "sessionId": "session-example",
+    "runId": "run-example",
+    "nodeId": "orchestrator",
+    "classId": "orchestrator",
+    "department": "example-department",
+    "scope": "workspace",
+    "resolvedBy": "host",
+    "resolvedAt": "2026-12-22T11:00:00.000Z"
+  },
+  "expect": {
+    "valid": true
+  }
+}

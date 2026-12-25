@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/structure-integration/release-rule.schema.json",
+  "title": "structure-integration release rule",
+  "type": "object",
+  "required": [
+    "approvalMode",
+    "approvalBy",
+    "approvedAt",
+    "scope",
+    "contractGate",
+    "autoPublish"
+  ],
+  "properties": {
+    "approvalMode": {
+      "type": "string",
+      "enum": [
+        "per-release",
+        "standing"
+      ]
+    },
+    "approvalBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "contractGate": {
+      "$ref": "#/$defs/contractGate"
+    },
+    "autoPublish": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "required": [
+      "autoPublish"
+    ],
+    "properties": {
+      "autoPublish": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "approvalMode": {
+        "const": "standing"
+      }
+    }
+  },
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "required": [
+        "version",
+        "contract",
+        "breaking",
+        "department"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "breaking": {
+          "type": "boolean"
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "contractGate": {
+      "type": "object",
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "const": true
+        },
+        "report": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

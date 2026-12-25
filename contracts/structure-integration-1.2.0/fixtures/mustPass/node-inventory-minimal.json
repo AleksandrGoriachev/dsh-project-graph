@@ -1,0 +1,12 @@
+{
+  "schema": "schemas/node-inventory.schema.json",
+  "value": {
+    "generatedAt": "2026-12-23T12:00:00.000Z",
+    "workspace": "example-workspace",
+    "nodes": [],
+    "libraryEntries": []
+  },
+  "expect": {
+    "valid": true
+  }
+}
